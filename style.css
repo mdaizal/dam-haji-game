@@ -51,6 +51,40 @@ body {
   overflow-x: hidden;
 }
 
+/* GitHub Top Right Link */
+.github-link {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.github-link:hover {
+  transform: translateY(-2px) scale(1.08);
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 6px 20px rgba(0, 240, 255, 0.3);
+  background: rgba(30, 24, 50, 0.85);
+}
+
+.github-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
 /* App Layout Container */
 #app {
   width: 100%;
