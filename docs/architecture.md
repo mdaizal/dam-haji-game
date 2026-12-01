@@ -8,7 +8,7 @@ flowchart LR
 
     subgraph edge["AWS global edge (CloudFront)"]
         cf["CloudFront distribution<br/>E36A108GOVKZLR<br/>dhhwhs5isbr2n.cloudfront.net<br/>HTTP/2 + HTTP/3 · PriceClass_100<br/>default root: index.html"]
-        rhp["Response headers policy<br/>(security headers / CSP)"]
+        rhp["Response headers policy<br/>Managed-SecurityHeadersPolicy<br/>HSTS · X-Frame-Options · nosniff<br/>Referrer-Policy · X-XSS-Protection"]
         oac["Origin Access Control<br/>ELZMPCYNKQ49H<br/>(SigV4 signing)"]
     end
 
@@ -40,6 +40,21 @@ flowchart LR
 | Origin access control | `AWS::CloudFront::OriginAccessControl` | `ELZMPCYNKQ49H` |
 | Site bucket | `AWS::S3::Bucket` | `dam-haji-game-sitebucket-ih59fbck3add` |
 | Bucket policy | `AWS::S3::BucketPolicy` | on the site bucket |
+| Response headers policy | AWS managed (not in the stack) | `67f7725c-6f97-4210-82d7-5512b31e9d03` |
+
+## Response headers
+
+`Managed-SecurityHeadersPolicy` adds these headers to every response:
+
+| Header | Value |
+|---|---|
+| `Strict-Transport-Security` | `max-age=31536000` |
+| `X-Frame-Options` | `SAMEORIGIN` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `X-XSS-Protection` | `1; mode=block` |
+
+It does **not** set a `Content-Security-Policy`.
 
 ## Request flow
 
